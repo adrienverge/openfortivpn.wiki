@@ -9,6 +9,12 @@
 * Specify the versions of the operating system and _openfortivpn_.
 * Provide the verbose _openfortivpn_ output obtained with command line option `-v` and the _pppd_ log obtained with command line option `--pppd-log`. Remember to redact confidential information such as IP addresses.
 
+### starting _openfortivpn_ as a system service
+
+* `StandardOutput=` should redirect the output of _openfortivpn_ to a file.
+* With `Type=simple` the PID of _openfortivpn_ should be known to _systemd_.
+* `Restart=` can be used instead of `--persistent`.
+
 ### How to add specific routes using pppd
 
 1. run `openfortivpn` with `--no-route` flag, or add `set-routes = 0` in your configuration file
