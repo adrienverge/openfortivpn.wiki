@@ -48,7 +48,7 @@ if [ -n "$DNS1" -o -n "$DNS2" ]; then
         printf "$conf" | /sbin/resolvconf -a "$PPP_IFACE"
 fi
 ```
-
+See also [_pppd_ ip-up scripts](https://www.tldp.org/HOWTO/PPP-HOWTO/x1455.html) and option `--pppd-ipparam` in the _openfortivpn_ man page.
 
 ### How to add specific routes using pppd
 
