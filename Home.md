@@ -28,7 +28,7 @@ Note the single quotes to prevent from variable expansion by the calling shell w
 One application is to manage the update of `/etc/resolv.conf` using `openresolv`. When calling `openfortivpn --no-dns -v`  with the following scripts present on the system
 `/etc/ppp/ip-down.d/000resolvconf`:
 
-```
+``` sh
 #!/bin/sh
  
 [ -x /sbin/resolvconf ] || exit 0
@@ -36,7 +36,7 @@ One application is to manage the update of `/etc/resolv.conf` using `openresolv`
 ```
 
 and `/etc/ppp/ip-up.d/000resolvconf`:
-```
+``` sh
 #!/bin/sh
 
 [ -x /sbin/resolvconf ] || exit 0
@@ -55,21 +55,28 @@ See also [_pppd_ ip-up scripts](https://www.tldp.org/HOWTO/PPP-HOWTO/x1455.html)
 1. run `openfortivpn` with `--no-route` flag, or add `set-routes = 0` in your configuration file
 2. create a ppp script when link is up: `sudo touch /etc/ppp/ip-up.d/fortivpn`
 3. make it executable: `sudo chmod a+x /etc/ppp/ip-up.d/fortivpn`
-4. add your own routes. I've decided to look up domains by their name:
-```
+4. add your own routes, either by look up of their name or by adding specific ip addresses:
+```sh
     #!/bin/bash
     #
-    # Whitelist here all domains that need to go through FortiVPN
+    # Whitelist here all domains that need to go through openfortivpn
     # Domains are separated by a space
     #
     domains='example.com example.fr'
-
-    let ip
+    ips='192.168.0.15'
+    
+    let resolved
     for domain in $domains; do
-      ip=`dig +short $domain | tail -n1`
+      resolved=`dig +short $domain | tail -n1`
+      ips="$ips $resolved"
+    done
+    
+    for ip in $ips; do
       route add $ip dev ppp0
     done
 ```
+
+
 5. check the created routes:
 ```
     $ route
