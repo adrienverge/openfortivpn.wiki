@@ -1,6 +1,6 @@
 ### Debugging _openfortivpn_
 
-* Run _openfortivpn_ in verbose mode using command line option `-v`.
+* Run _openfortivpn_ in verbose mode using command line option `-v` (or even `-v -v` for very verbose output).
 * Retrieve the _pppd_ log using command line option `--pppd-log`. Some issues are related to _pppd_ which is forked by _openfortivpn_.
 
 ### Reporting issues
