@@ -14,6 +14,7 @@
 * `StandardOutput=` should redirect the output of _openfortivpn_ to a file.
 * With `Type=simple` the PID of _openfortivpn_ should be known to _systemd_. Or use `Type=notify` support which was added in [#370](/adrienverge/openfortivpn/pull/370).
 * `Restart=` can be used instead of `--persistent`.
+* see also [#623](/adrienverge/openfortivpn/issues/623) and [#633](/adrienverge/openfortivpn/pull/633) for integration with `systemd`
 
 ### using pppd ip-up / ip-down scripts
 
