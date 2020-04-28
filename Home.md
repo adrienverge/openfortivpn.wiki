@@ -58,23 +58,41 @@ See also [_pppd_ ip-up scripts](https://www.tldp.org/HOWTO/PPP-HOWTO/x1455.html)
 3. make it executable: `sudo chmod a+x /etc/ppp/ip-up.d/fortivpn`
 4. add your own routes, either by look up of their name or by adding specific ip addresses:
 ```sh
-    #!/bin/bash
-    #
-    # Whitelist here all domains that need to go through openfortivpn
-    # Domains are separated by a space
-    #
-    domains='example.com example.fr'
-    ips='192.168.0.15'
-    
-    let resolved
-    for domain in $domains; do
-      resolved=`dig +short $domain | tail -n1`
-      ips="$ips $resolved"
-    done
-    
-    for ip in $ips; do
-      route add $ip dev ppp0
-    done
+#!/bin/bash
+#
+# Example script for /etc/ppp/ip-up.d/openfortivpn
+#
+# Can be used to make internet work as usual having VPN running and only route Traffic
+# for specified Networks to the VPN
+#
+# To use this, you may disable routing in /etc/openfortivpn/config like that:
+#set-routes = 0
+#half-internet-routes = 0
+#
+# Whitelist here all domains and ips (may be masked) that need to go through FortiVPN
+# Domains are separated by a space
+#
+DOMAINS='example.com example.fr'
+IPS='10.0.0.0/8'
+
+BASENAME=${0##*/}
+INTERFACE=$1
+DEVICE=$2
+SPEED=$3
+LOCALIP=$4
+REMOTEIP=$5
+IPPARAM=$6
+ACTION=${0#/etc/ppp/}
+
+let RESOLVED
+for DOMAIN in $DOMAINS; do
+  RESOLVED=`dig +short $DOMAIN | tail -n1`
+  IPS="$IPS $RESOLVED"
+done
+
+for IP in $IPS; do
+  ip route add $IP dev $INTERFACE
+done
 ```
 
 
