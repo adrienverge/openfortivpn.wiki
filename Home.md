@@ -72,7 +72,7 @@ See also [_pppd_ ip-up scripts](https://www.tldp.org/HOWTO/PPP-HOWTO/x1455.html)
 # Whitelist here all domains and ips (may be masked) that need to go through FortiVPN
 # Domains are separated by a space
 #
-DOMAINS='example.com example.fr'
+DOMAINS='example.com example.org'
 IPS='10.0.0.0/8'
 
 BASENAME=${0##*/}
