@@ -9,14 +9,14 @@
 * Specify the versions of the operating system and _openfortivpn_.
 * Provide the verbose _openfortivpn_ output obtained with command line option `-v` and the _pppd_ log obtained with command line option `--pppd-log`. Remember to redact confidential information such as IP addresses.
 
-### starting _openfortivpn_ as a system service
+### Starting _openfortivpn_ as a system service
 
 * `StandardOutput=` should redirect the output of _openfortivpn_ to a file.
 * With `Type=simple` the PID of _openfortivpn_ should be known to _systemd_. Or use `Type=notify` support which was added in [#370](/adrienverge/openfortivpn/pull/370).
 * `Restart=` can be used instead of `--persistent`.
 * see also [#623](/adrienverge/openfortivpn/issues/623) and [#633](/adrienverge/openfortivpn/pull/633) for integration with `systemd`
 
-### using pppd ip-up / ip-down scripts
+### Using pppd ip-up / ip-down scripts
 
 `pppd` sets a couple of environment variables (see `man pppd`). `ipparam` is currently passed through _openfortivpn_, but inside the `ip-up` / `ip-down` scripts one can replace variables in this string as follows:
 ```
