@@ -114,3 +114,9 @@ done
     192.168.10.0    *               255.255.255.0   U     600    0        0 wlp3s0
 ```
 6. check your IP: https://duckduckgo.com/?q=what%27s+my+ip&t=lm&atb=v110-5_h&ia=answer It should be your regular IP, while you should have access to white-listed domains through the VPN.
+
+### Server certificate
+
+If the VPN gateway certificate is signed by a certification authority (CA) that is now known by the system, we suggest you add that CA to the system certificate store. See for example [How to import CA root certificates on Linux and Windows](https://thomas-leister.de/en/how-to-import-ca-root-certificate/).
+
+As a last resort, you may retrieve the certificate from the VPN gateway and use the `--trusted-cert`option of `openfortivpn`. However, this implies a much higher risk of man-in-the-middle (MITM) attack. To retrieve the certificate, see [openfortivpn#946 (comment)](https://github.com/adrienverge/openfortivpn/issues/946#issuecomment-944970871).
