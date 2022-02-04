@@ -54,8 +54,8 @@ See also [_pppd_ ip-up scripts](https://www.tldp.org/HOWTO/PPP-HOWTO/x1455.html)
 ### How to add specific routes using pppd
 
 1. run `openfortivpn` with `--no-routes` flag, or add `set-routes = 0` in your configuration file
-2. create a ppp script when link is up: `sudo touch /etc/ppp/ip-up.d/fortivpn.sh`
-3. make it executable: `sudo chmod a+x /etc/ppp/ip-up.d/fortivpn.sh`
+2. create a ppp script when link is up: `sudo touch /etc/ppp/ip-up.d/fortivpn`
+3. make it executable: `sudo chmod a+x /etc/ppp/ip-up.d/fortivpn`
 4. add your own routes, either by look up of their name or by adding specific ip addresses:
 ```sh
 #!/bin/bash
