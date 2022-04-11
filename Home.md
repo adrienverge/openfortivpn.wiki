@@ -52,6 +52,28 @@ fi
 See also [_pppd_ ip-up scripts](https://www.tldp.org/HOWTO/PPP-HOWTO/x1455.html) and option `--pppd-ipparam` in the _openfortivpn_ man page.
 
 ### How to add specific routes using pppd
+#### method one - short version - pass routes by *pppd-ipparam*
+
+assign routes to `pppd-ipparam` in your config file eg.
+```sh
+pppd-ipparam = "192.168.77.88 192.168.77.233 192.168.77.205"
+```
+
+Then put this into `/etc/ppp/ip-up.d/openfortivpn`
+
+```sh
+#!/bin/sh -e   
+
+logger "forticlient connection is up $PPP_IFACE connection ip routes: ${6}"
+IPS="${6}"
+IPS="${IPS:1:${#IPS}-2}" # remove first and last quotation mark
+for IP in ${IPS}
+do
+  ip route add ${IP} dev $PPP_IFACE
+done
+```
+
+#### method two - extended version
 
 1. run `openfortivpn` with `--no-routes` flag, or add `set-routes = 0` in your configuration file
 2. create a ppp script when link is up: `sudo touch /etc/ppp/ip-up.d/fortivpn`
