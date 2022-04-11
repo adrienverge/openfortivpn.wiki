@@ -52,10 +52,11 @@ fi
 See also [_pppd_ ip-up scripts](https://www.tldp.org/HOWTO/PPP-HOWTO/x1455.html) and option `--pppd-ipparam` in the _openfortivpn_ man page.
 
 ### How to add specific routes using pppd
-#### method one - short version - pass routes by *pppd-ipparam*
+#### method one - short version - pass routes by `pppd-ipparam`
 
 assign routes to `pppd-ipparam` in your config file eg.
 ```sh
+set-routes = 0
 pppd-ipparam = "192.168.77.88 192.168.77.233 192.168.77.205"
 ```
 
