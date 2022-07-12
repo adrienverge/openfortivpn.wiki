@@ -72,6 +72,7 @@ do
   ip route add ${IP} dev $PPP_IFACE
 done
 ```
+Don't forget to make it executable: `sudo chmod a+x /etc/ppp/ip-up.d/openfortivpn`
 
 #### method two - extended version
 
