@@ -6,7 +6,7 @@
 ### Reporting issues
 
 * Create a new ticket under [Issues](https://github.com/adrienverge/openfortivpn/issues) instead of adding comments to existing issues. Similar symptoms do not necessarily mean identical causes.
-* Specify the versions of the operating system and _openfortivpn_.
+* Specify the versions of the operating system, _openfortivpn_ and if possible FortiOS on the VPN gateway.
 * Provide the verbose _openfortivpn_ output obtained with command line option `-v` and the _pppd_ log obtained with command line option `--pppd-log`. Remember to redact confidential information such as IP addresses.
 
 ### Starting _openfortivpn_ as a system service
