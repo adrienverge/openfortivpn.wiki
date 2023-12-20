@@ -60,24 +60,25 @@ set-routes=0
 pppd-ipparam=192.168.77.88 192.168.77.233 192.168.77.205
 ```
 
-Then put this into `/etc/ppp/ip-up.d/openfortivpn`
+Then put this into `/etc/ppp/ip-up.d/openfortivpn` (Linux) or `/etc/ppp/ip-up` (macOS).
 
 ```sh
 #!/bin/sh -e   
 
+# $PPP_IFACE should also be available with $1, if needed.
 logger "forticlient connection is up $PPP_IFACE connection ip routes: ${6}"
 OS="$(uname)"
 IPS="${6}"
 for IP in ${IPS}
 do
     if [ "$OS" = "Darwin" ]; then
-      sudo route add "${IP}" -interface "${PPP_IFACE}"
+      /sbin/route add "${IP}" -interface "${PPP_IFACE}"
     elif [ "$OS" = "Linux" ]; then
-      sudo ip route add "${IP}" dev "${PPP_IFACE}"
+      ip route add "${IP}" dev "${PPP_IFACE}"
     fi
 done
 ```
-Don't forget to make it executable: `sudo chmod a+x /etc/ppp/ip-up.d/openfortivpn`
+Don't forget to make it executable: `sudo chmod a+x /etc/ppp/ip-up.d/openfortivpn` (Linux) or `sudo chmod a+x /etc/ppp/ip-up` (macOS).
 
 #### method two - extended version
 
